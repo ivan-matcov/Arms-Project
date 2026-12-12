@@ -4,20 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ръце, които говорят </title>
-    <!-- MediaPipe Hands директно в браузъра, за да разпознава знаци веднага и без сървър -->
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
     <style>
         :root {
-            --bg-dark: #071326;
-            --bg-card: #FFDAB9;
-            --bg-hover: #0E2240;
-            --accent: #000000;
-            --accent-green: #FFFFFF;
-            --text-main: #000000; 
-            --text-muted: #0E2240;
-            --border-color: #0E2240;
+            --bg-dark: #f3f7f4;
+            --bg-card: #ffffff;
+            --bg-hover: #e8f2eb;
+            --accent: #16803c;
+            --accent-green: #16a34a;
+            --text-main: #17231b;
+            --text-muted: #53645a;
+            --border-color: #d7e3da;
         }
 
         * {
@@ -38,6 +34,7 @@
         header {
             background-color: var(--bg-card);
             border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 18px rgba(23, 35, 27, 0.06);
             padding: 15px 40px;
             display: flex;
             justify-content: space-between;
@@ -77,8 +74,8 @@
         }
 
         .nav-btn.active {
-            color: var(--accent);
-            background-color: rgba(56, 189, 248, 0.12);
+            color: #ffffff;
+            background-color: var(--accent);
             border-color: var(--accent);
         }
 
@@ -104,7 +101,7 @@
 
         .lang-btn.active {
             background-color: var(--accent);
-            color: #071326;
+            color: #ffffff;
         }
 
         main {
@@ -146,7 +143,7 @@
             border: 1px solid var(--border-color);
             border-radius: 14px;
             padding: 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 25px rgba(23, 35, 27, 0.07);
         }
 
         .card-header {
@@ -170,7 +167,7 @@
             width: 100%;
             border-radius: 10px;
             overflow: hidden;
-            background-color: #040b17;
+            background-color: #111814;
             border: 2px solid var(--border-color);
             aspect-ratio: 4 / 3;
             display: flex;
@@ -214,11 +211,12 @@
         .small-btn:hover {
             border-color: var(--accent);
             color: var(--accent);
+            background-color: var(--bg-hover);
         }
 
         .sentence-box {
-            background-color: var(--bg-dark);
-            border: 1px solid var(--border-color);
+            background-color: #17231b;
+            border: 1px solid #17231b;
             border-radius: 10px;
             min-height: 220px;
             padding: 20px;
@@ -233,7 +231,7 @@
             display: inline-block;
             width: 3px;
             height: 26px;
-            background-color: var(--accent);
+            background-color: #4ade80;
             animation: blink 1s infinite;
             vertical-align: middle;
         }
@@ -244,16 +242,17 @@
 
         .status-badge {
             font-size: 0.85rem;
-            background-color: var(--bg-dark);
+            background-color: #f0f7f2;
             padding: 5px 12px;
             border-radius: 20px;
             border: 1px solid var(--border-color);
-            color: var(--accent);
+            color: var(--text-main);
         }
 
         .status-badge.matched {
             border-color: var(--accent-green);
-            color: #86efac;
+            color: #166534;
+            background-color: #eaf7ed;
         }
 
         .controls {
@@ -267,22 +266,22 @@
             padding: 12px;
             border-radius: 8px;
             border: 1px solid var(--border-color);
-            background-color: var(--bg-hover);
-            color: var(--text-main);
+            background-color: var(--accent);
+            color: #ffffff;
             font-weight: 600;
             cursor: pointer;
             transition: 0.2s;
         }
 
         .action-btn:hover {
-            border-color: var(--accent);
-            background-color: #1d4278;
+            border-color: #166534;
+            background-color: #166534;
         }
 
         .action-btn.danger:hover {
-            border-color: #f87171;
-            background-color: #451a24;
-            color: #fca5a5;
+            border-color: #17231b;
+            background-color: #17231b;
+            color: #ffffff;
         }
 
         /* Дактилна азбука */
@@ -325,16 +324,16 @@
         .letter-card.selected {
             transform: translateY(-3px);
             border-color: var(--accent);
-            box-shadow: 0 6px 18px rgba(56, 189, 248, 0.16);
+            box-shadow: 0 6px 18px rgba(22, 128, 60, 0.14);
         }
 
         .hand-illustration {
             width: 124px;
             height: 132px;
             margin: 0 auto 10px auto;
-            background: radial-gradient(circle at center, #143059 0%, #071326 100%);
+            background: radial-gradient(circle at center, #24352a 0%, #111814 100%);
             border-radius: 10px;
-            border: 1px solid #1e3a66;
+            border: 1px solid #314538;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -357,9 +356,9 @@
             display: inline-block;
             font-size: 0.78rem;
             font-weight: 700;
-            color: #e0f2fe;
-            background-color: rgba(56, 189, 248, 0.14);
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #166534;
+            background-color: #eaf7ed;
+            border: 1px solid #c8e8d0;
             border-radius: 6px;
             padding: 3px 8px;
             margin-bottom: 6px;
@@ -380,7 +379,7 @@
             display: flex;
             align-items: center;
             gap: 14px;
-            background-color: var(--bg-dark);
+            background-color: #f7faf8;
             border: 1px solid var(--border-color);
             border-radius: 10px;
             padding: 12px;
@@ -391,7 +390,7 @@
             width: 92px;
             height: 98px;
             flex-shrink: 0;
-            background-color: #091830;
+            background-color: #17231b;
             border-radius: 8px;
             border: 1px solid var(--border-color);
         }
@@ -403,7 +402,7 @@
         }
 
         .practice-details .step-big {
-            color: #f8fafc;
+            color: var(--text-main);
             font-size: 0.92rem;
             font-weight: 600;
             margin-bottom: 4px;
@@ -418,7 +417,7 @@
         .practice-cam-box {
             width: 100%;
             aspect-ratio: 4 / 3;
-            background-color: #040b17;
+            background-color: #111814;
             border: 2px solid var(--border-color);
             border-radius: 10px;
             overflow: hidden;
@@ -487,11 +486,11 @@
                         <span class="status-badge" id="active-lang-label">Режим: Български жестов език</span>
                     </div>
                     <div class="camera-container">
-                        <img id="main-python-feed" src="/video_feed" alt="Видео поток от камерата" onerror="startBrowserRecognition()">
                         <canvas id="main-browser-canvas" width="640" height="480"></canvas>
                     </div>
                     <div class="camera-mode-bar">
-                        <span class="status-badge" id="cam-source-badge">Източник: Python сървър</span>
+                        <span class="status-badge" id="cam-source-badge">Източник: камера на браузъра</span>
+                        <span class="status-badge" id="recognition-model-status" aria-live="polite">Разпознаването не е стартирано</span>
                         <button class="small-btn" onclick="startBrowserRecognition()">Активирай разпознаване в браузъра</button>
                     </div>
                 </div>
@@ -544,7 +543,6 @@
                     </div>
 
                     <div class="practice-cam-box">
-                        <img id="practice-python-feed" src="/video_feed" alt="Камера за упражнение" onerror="startBrowserRecognition()">
                         <canvas id="practice-browser-canvas" width="640" height="480"></canvas>
                     </div>
                     <p class="practice-hint">Задръж знака за 1 секунда пред камерата и буквата ще се добави към изречението.</p>
@@ -580,7 +578,7 @@
             const skinMid = "#e5a97e";
             const skinDark = "#b87a52";
             const outline = "#4a2912";
-            const activeGlow = "#38bdf8";
+            const activeGlow = "#4ade80";
 
             const transformAttr = orientation === 'down'
                 ? 'transform="translate(124, 134) rotate(180)"'
@@ -659,18 +657,18 @@
             let motionMarkup = '';
             if (motion === 'wave') {
                 motionMarkup = `
-                    <path d="M 16 20 Q 28 11 40 20" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
-                    <polygon points="40,20 34,17 36,24" fill="#38bdf8"/>
+                    <path d="M 16 20 Q 28 11 40 20" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round"/>
+                    <polygon points="40,20 34,17 36,24" fill="#4ade80"/>
                 `;
             } else if (motion === 'down') {
                 motionMarkup = `
-                    <line x1="100" y1="42" x2="100" y2="76" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
-                    <polygon points="100,81 95,73 105,73" fill="#38bdf8"/>
+                    <line x1="100" y1="42" x2="100" y2="76" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round"/>
+                    <polygon points="100,81 95,73 105,73" fill="#4ade80"/>
                 `;
             } else if (motion === 'circle') {
                 motionMarkup = `
-                    <path d="M 90 32 A 13 13 0 1 1 83 52" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
-                    <polygon points="83,52 81,45 88,48" fill="#38bdf8"/>
+                    <path d="M 90 32 A 13 13 0 1 1 83 52" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/>
+                    <polygon points="83,52 81,45 88,48" fill="#4ade80"/>
                 `;
             }
 
@@ -721,23 +719,19 @@
                 { char: "Ь", step: "Показалец с кръгче", desc: "Показалецът прави малко кръгово движение.", pose: { fingers: ['down', 'up', 'down', 'down', 'down'], motion: 'circle' } },
                 { char: "Ю", step: "Кутре нагоре + кръг", desc: "Вдигни кутрето, останалите са полусвити.", pose: { fingers: ['half', 'half', 'half', 'half', 'up'] } },
                 { char: "Я", step: "Кръстосани + палец", desc: "Кръстосани показалец и среден с изнесен палец.", pose: { fingers: ['out', 'up', 'cross', 'down', 'down'] } }
-            ],
-            "KJR": [
-                { char: "А - Я", step: "Дактил за окончания", desc: "Използва се едноръчната азбука за имена и окончания.", pose: { fingers: ['down', 'up', 'up', 'down', 'down'] } },
-                { char: "ЗДРАВЕЙ", step: "Отворена длан напред", desc: "Покажи отворена длан с 5 пръста пред камерата.", pose: { fingers: ['out', 'up', 'up', 'up', 'up'], motion: 'wave' } },
-                { char: "ДА", step: "Юмрук надолу", desc: "Свит юмрук с леко движение надолу.", pose: { fingers: ['down', 'down', 'down', 'down', 'down'], motion: 'down' } },
-                { char: "НЕ", step: "Показалец наляво-надясно", desc: "Показалецът се движи леко настрани.", pose: { fingers: ['down', 'up', 'down', 'down', 'down'], motion: 'wave' } },
-                { char: "БЛАГОДАРЯ", step: "Длан към камерата", desc: "Отворена длан с движение напред/надолу.", pose: { fingers: ['out', 'up', 'up', 'up', 'up'], motion: 'down' } },
-                { char: "МОЛЯ", step: "Кръг с отворена длан", desc: "Кръгово движение с дланта пред тялото.", pose: { fingers: ['out', 'up', 'up', 'up', 'up'], motion: 'circle' } }
             ]
         };
 
         let currentLangMode = "BGE";
         let localSentence = "";
         let browserRecognitionActive = false;
+        let recognitionModel = null;
+        let browserCameraStream = null;
+        let handLandmarkerInstance = null;
         let selectedTargetChar = "А";
         let jsLastLetter = "";
         let jsLetterStartTime = 0;
+        let jsLetterAdded = false;
 
         function switchTab(tabId, btnElement) {
             document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
@@ -762,12 +756,6 @@
             localSentence = "";
             document.getElementById('sentence-text').innerText = "";
 
-            fetch('/switch_language', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ mode: mode })
-            }).catch(() => {});
-
             document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
             document.getElementById('btn-' + mode).classList.add('active');
 
@@ -775,16 +763,16 @@
             document.getElementById('active-lang-label').innerText = label;
             document.getElementById('alphabet-title').innerText = mode === 'BGE'
                 ? 'Българска дактилна азбука (БЖЕ - Едноръчна)'
-                : 'Калкираща жестова реч - Основни знаци и дактил';
+                : 'Калкираща реч - засега се поддържа само дактилно изписване';
 
-            renderAlphabet(mode);
+            renderAlphabet();
         }
 
-        function renderAlphabet(mode) {
+        function renderAlphabet() {
             const container = document.getElementById('alphabet-container');
             container.innerHTML = '';
 
-            alphabets[mode].forEach((item, index) => {
+            alphabets.BGE.forEach((item, index) => {
                 const card = document.createElement('div');
                 card.className = 'letter-card' + (index === 0 ? ' selected' : '');
                 card.innerHTML = `
@@ -803,25 +791,10 @@
         }
 
         function modifySentence(action) {
-            if (browserRecognitionActive) {
-                if (action === 'space') localSentence += " ";
-                else if (action === 'backspace') localSentence = localSentence.slice(0, -1);
-                else if (action === 'clear') localSentence = "";
-                document.getElementById('sentence-text').innerText = localSentence;
-                return;
-            }
-
-            fetch('/update_sentence', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ action: action })
-            })
-            .then(res => res.json())
-            .then(data => {
-                localSentence = data.sentence;
-                document.getElementById('sentence-text').innerText = data.sentence;
-            })
-            .catch(() => {});
+            if (action === 'space') localSentence += " ";
+            else if (action === 'backspace') localSentence = localSentence.slice(0, -1);
+            else if (action === 'clear') localSentence = "";
+            document.getElementById('sentence-text').innerText = localSentence;
         }
 
         function updateDetectionBadges(detectedRaw) {
@@ -843,201 +816,259 @@
             }
         }
 
-        // Разпознаване на жестове директно в JavaScript (ако HTML се отвори директно или Python сървърът не е пуснат)
-        function recognizeLandmarksJS(lm, mode) {
-            const dist2D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-            const wrist = lm[0];
-            const thumbTip = lm[4];
-            const indexPip = lm[6], indexDip = lm[7], indexTip = lm[8];
-            const middleMcp = lm[9], middlePip = lm[10], middleTip = lm[12];
-            const ringPip = lm[14], ringTip = lm[16];
-            const pinkyPip = lm[18], pinkyTip = lm[20];
-
-            const palmSize = Math.max(dist2D(wrist, middleMcp), 0.05);
-
-            const indexUp = (indexTip.y < indexPip.y - 0.015) && (dist2D(wrist, indexTip) > dist2D(wrist, indexPip));
-            const middleUp = (middleTip.y < middlePip.y - 0.015) && (dist2D(wrist, middleTip) > dist2D(wrist, middlePip));
-            const ringUp = (ringTip.y < ringPip.y - 0.015) && (dist2D(wrist, ringTip) > dist2D(wrist, ringPip));
-            const pinkyUp = (pinkyTip.y < pinkyPip.y - 0.015) && (dist2D(wrist, pinkyTip) > dist2D(wrist, pinkyPip));
-
-            const indexHook = (indexTip.y > indexDip.y) && (dist2D(wrist, indexPip) > palmSize * 0.72);
-            const thumbExtended = dist2D(thumbTip, middleMcp) > palmSize * 0.70;
-            const thumbIndexDist = dist2D(thumbTip, indexTip) / palmSize;
-            const thumbMiddleDist = dist2D(thumbTip, middleTip) / palmSize;
-
-            const crossedFingers = (
-                indexUp && middleUp && !ringUp && !pinkyUp &&
-                Math.abs(middleTip.x - indexTip.x) < palmSize * 0.25 &&
-                dist2D(middleTip, indexDip) < palmSize * 0.35
-            );
-
-            if (thumbIndexDist < 0.35) {
-                if (pinkyUp && !middleUp && !ringUp) return "Ю";
-                if (middleUp && ringUp && pinkyUp) return "Ф";
-                return "О";
-            }
-            if (thumbExtended && pinkyUp && !indexUp && !middleUp && !ringUp) return "У";
-            if (indexUp && middleUp && !ringUp && !pinkyUp && thumbMiddleDist < 0.42) return "К";
-            if (crossedFingers) return thumbExtended ? "Я" : "Р";
-            if (indexUp && middleUp && notBool(ringUp) && notBool(pinkyUp)) return "И";
-            if (indexUp && !middleUp && ringUp && !pinkyUp) return "Н";
-            if (indexUp && middleUp && ringUp && !pinkyUp) return thumbExtended ? "Т" : "М";
-            if (indexUp && !middleUp && !ringUp && !pinkyUp && thumbExtended) return "Г";
-            if (indexUp && !middleUp && !ringUp && !pinkyUp && !thumbExtended) return "Б";
-            if (indexHook && !middleUp && !ringUp && !pinkyUp) return "Х";
-            if (indexUp && middleUp && ringUp && pinkyUp) {
-                if (mode === "KJR" && thumbExtended) return " ЗДРАВЕЙ ";
-                return thumbExtended ? "Ш" : "В";
-            }
-            if (!indexUp && !middleUp && !ringUp && !pinkyUp) {
-                if (mode === "KJR") return " ДА ";
-                if (thumbTip.y < indexPip.y - 0.04 && thumbExtended) return "Ъ";
-                return "А";
-            }
-            return "";
+        function isValidRecognitionModel(model) {
+            return model &&
+                model.schema_version === 1 &&
+                model.feature_count === 63 &&
+                Number.isInteger(model.neighbor_count) &&
+                model.neighbor_count > 0 &&
+                Array.isArray(model.samples) &&
+                model.samples.length > 0 &&
+                model.distance_thresholds &&
+                typeof model.distance_thresholds === 'object' &&
+                model.samples.every(sample => sample &&
+                    'АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЬЮЯ'.includes(sample.label) &&
+                    Number.isFinite(model.distance_thresholds[sample.label]) &&
+                    Array.isArray(sample.features) &&
+                    sample.features.length === model.feature_count &&
+                    sample.features.every(Number.isFinite)
+                );
         }
 
-        function notBool(v) { return !v; }
+        function recognizeLandmarksJS(landmarks, model) {
+            if (!model || landmarks.length !== 21) return "";
+
+            const wrist = landmarks[0];
+            const middleMcp = landmarks[9];
+            const palmScale = Math.hypot(middleMcp.x - wrist.x, middleMcp.y - wrist.y);
+            if (palmScale < 0.000001) return "";
+
+            const features = [];
+            for (const point of landmarks) {
+                features.push(
+                    (point.x - wrist.x) / palmScale,
+                    (point.y - wrist.y) / palmScale,
+                    (point.z - wrist.z) / palmScale
+                );
+            }
+
+            const nearest = model.samples.map(sample => {
+                let squaredDistance = 0;
+                for (let index = 0; index < features.length; index += 1) {
+                    const difference = features[index] - sample.features[index];
+                    squaredDistance += difference * difference;
+                }
+                return { label: sample.label, distance: Math.sqrt(squaredDistance) };
+            }).sort((a, b) => a.distance - b.distance)
+                .slice(0, Math.min(model.neighbor_count, model.samples.length));
+
+            const votes = new Map();
+            const nearestDistance = new Map();
+            for (const neighbor of nearest) {
+                votes.set(neighbor.label, (votes.get(neighbor.label) || 0) + 1);
+                nearestDistance.set(
+                    neighbor.label,
+                    Math.min(nearestDistance.get(neighbor.label) ?? Infinity, neighbor.distance)
+                );
+            }
+
+            const winner = [...votes.entries()].sort((a, b) =>
+                b[1] - a[1] || nearestDistance.get(a[0]) - nearestDistance.get(b[0])
+            )[0];
+            const confidence = winner[1] / nearest.length;
+            const winningDistances = nearest
+                .filter(neighbor => neighbor.label === winner[0])
+                .map(neighbor => neighbor.distance);
+            const meanDistance = winningDistances.reduce((sum, distance) => sum + distance, 0) / winningDistances.length;
+            const maxDistance = model.distance_thresholds[winner[0]];
+
+            if (confidence < 2 / 3 || !Number.isFinite(maxDistance) || meanDistance > maxDistance) {
+                return "";
+            }
+            return winner[0];
+        }
+
+        const handConnections = [
+            [0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8],
+            [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15],
+            [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]
+        ];
+
+        function drawHandLandmarks(ctx, landmarks, width, height) {
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            for (const [start, end] of handConnections) {
+                ctx.beginPath();
+                ctx.moveTo(landmarks[start].x * width, landmarks[start].y * height);
+                ctx.lineTo(landmarks[end].x * width, landmarks[end].y * height);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = '#4ade80';
+            for (const landmark of landmarks) {
+                ctx.beginPath();
+                ctx.arc(landmark.x * width, landmark.y * height, 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function renderRecognitionFrame(results, videoEl, canvases) {
+            const hands = results.landmarks || [];
+            const detectedNow = hands.length > 0
+                ? recognizeLandmarksJS(hands[0], recognitionModel)
+                : "";
+            const now = performance.now();
+            let progress = 0;
+
+            if (detectedNow !== "") {
+                if (detectedNow === jsLastLetter) {
+                    const elapsed = now - jsLetterStartTime;
+                    progress = Math.min(elapsed / 1000, 1);
+                    if (elapsed >= 1000 && !jsLetterAdded) {
+                        localSentence += detectedNow;
+                        document.getElementById('sentence-text').innerText = localSentence;
+                        jsLetterAdded = true;
+                        progress = 1;
+                    }
+                } else {
+                    jsLastLetter = detectedNow;
+                    jsLetterStartTime = now;
+                    jsLetterAdded = false;
+                }
+            } else {
+                jsLastLetter = "";
+                jsLetterStartTime = now;
+                jsLetterAdded = false;
+            }
+
+            updateDetectionBadges(detectedNow);
+
+            canvases.forEach(canvas => {
+                const ctx = canvas.getContext('2d');
+                ctx.save();
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.translate(canvas.width, 0);
+                ctx.scale(-1, 1);
+                ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+                for (const landmarks of hands) {
+                    drawHandLandmarks(ctx, landmarks, canvas.width, canvas.height);
+                }
+                ctx.restore();
+
+                ctx.fillStyle = 'rgba(23, 35, 27, 0.88)';
+                ctx.fillRect(14, 14, 330, 74);
+                ctx.strokeStyle = '#4ade80';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(14, 14, 330, 74);
+
+                ctx.fillStyle = '#4ade80';
+                ctx.font = 'bold 22px Segoe UI, sans-serif';
+                ctx.fillText(detectedNow ? `Знак: ${detectedNow}` : 'Покажи знак с ръка', 26, 46);
+
+                ctx.fillStyle = '#111814';
+                ctx.fillRect(26, 58, 304, 16);
+                if (progress > 0) {
+                    ctx.fillStyle = '#22c55e';
+                    ctx.fillRect(26, 58, 304 * progress, 16);
+                }
+            });
+        }
 
         async function startBrowserRecognition() {
             if (browserRecognitionActive) return;
             browserRecognitionActive = true;
 
-            const mainImg = document.getElementById('main-python-feed');
-            const pracImg = document.getElementById('practice-python-feed');
             const mainCanvas = document.getElementById('main-browser-canvas');
             const pracCanvas = document.getElementById('practice-browser-canvas');
             const videoEl = document.getElementById('hidden-webcam');
+            const modelStatus = document.getElementById('recognition-model-status');
 
-            mainImg.style.display = 'none';
-            pracImg.style.display = 'none';
             mainCanvas.style.display = 'block';
             pracCanvas.style.display = 'block';
 
             const badge = document.getElementById('cam-source-badge');
-            if (badge) 
-                badge.innerText = "На живо";
+            if (badge) badge.innerText = "Камера: браузър";
 
-            
-            if (typeof Hands === 'undefined') {
-                // Ако няма интернет за CDN на MediaPipe, пускаме директно видео
-                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-                videoEl.srcObject = stream;
-                const drawLoop = () => {
-                    [mainCanvas, pracCanvas].forEach(c => {
-                        const ctx = c.getContext('2d');
-                        ctx.save();
-                        ctx.scale(-1, 1);
-                        ctx.drawImage(videoEl, -c.width, 0, c.width, c.height);
-                        ctx.restore();
-                    });
-                    requestAnimationFrame(drawLoop);
-                };
-                drawLoop();
+            try {
+                const response = await fetch('/recognition_model');
+                if (!response.ok) throw new Error(`Model request failed: ${response.status}`);
+                const modelResponse = await response.json();
+                if (modelResponse.ready) {
+                    if (!isValidRecognitionModel(modelResponse.model)) {
+                        throw new Error("The trained recognition model has an unsupported format.");
+                    }
+                    recognitionModel = modelResponse.model;
+                    const trainedLetterCount = new Set(recognitionModel.samples.map(sample => sample.label)).size;
+                    modelStatus.innerText = `Обучени букви: ${trainedLetterCount} от 30`;
+                } else {
+                    recognitionModel = null;
+                    modelStatus.innerText = modelResponse.message || "Първо съберете примери и обучете модела.";
+                }
+            } catch (error) {
+                recognitionModel = null;
+                modelStatus.innerText = "Не може да се зареди моделът. Стартирайте сайта през Flask.";
+                console.error("Could not load the trained recognition model.", error);
+            }
+
+            try {
+                const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0/+esm');
+                const fileset = await vision.FilesetResolver.forVisionTasks(
+                    'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0/wasm'
+                );
+                handLandmarkerInstance = await vision.HandLandmarker.createFromOptions(fileset, {
+                    baseOptions: { modelAssetPath: '/hand_landmarker.task' },
+                    runningMode: 'VIDEO',
+                    numHands: 1,
+                    minHandDetectionConfidence: 0.6,
+                    minHandPresenceConfidence: 0.6,
+                    minTrackingConfidence: 0.6
+                });
+            } catch (error) {
+                modelStatus.innerText = "Проверете връзката и изтеглете модела с python download_hand_model.py.";
+                console.error("Could not initialize MediaPipe Hand Landmarker.", error);
+                browserRecognitionActive = false;
                 return;
             }
 
-            const mpHands = new Hands({
-                locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
-            });
-            mpHands.setOptions({
-                maxNumHands: 1,
-                modelComplexity: 1,
-                minDetectionConfidence: 0.6,
-                minTrackingConfidence: 0.6
-            });
-
-            mpHands.onResults((results) => {
-                let detectedNow = "";
-                if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
-                    detectedNow = recognizeLandmarksJS(results.multiHandLandmarks[0], currentLangMode);
-                }
-
-                const now = performance.now();
-                let progress = 0;
-
-                if (detectedNow !== "") {
-                    if (detectedNow === jsLastLetter) {
-                        const elapsed = now - jsLetterStartTime;
-                        progress = Math.min(elapsed / 1000, 1);
-                        if (elapsed >= 1000) {
-                            localSentence += detectedNow;
-                            document.getElementById('sentence-text').innerText = localSentence;
-                            jsLetterStartTime = now + 850;
-                            progress = 1;
-                        }
-                    } else {
-                        jsLastLetter = detectedNow;
-                        jsLetterStartTime = now;
-                    }
-                } else {
-                    jsLastLetter = "";
-                    jsLetterStartTime = now;
-                }
-
-                updateDetectionBadges(detectedNow);
-
-                [mainCanvas, pracCanvas].forEach(canvas => {
-                    const ctx = canvas.getContext('2d');
-                    ctx.save();
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    // Огледално видео
-                    ctx.translate(canvas.width, 0);
-                    ctx.scale(-1, 1);
-                    ctx.drawImage(results.image, 0, 0, canvas.width, canvas.height);
-
-                    if (results.multiHandLandmarks) {
-                        for (const landmarks of results.multiHandLandmarks) {
-                            drawConnectors(ctx, landmarks, HAND_CONNECTIONS, { color: '#f1f5f9', lineWidth: 2 });
-                            drawLandmarks(ctx, landmarks, { color: '#38bdf8', lineWidth: 1, radius: 4 });
-                        }
-                    }
-                    ctx.restore();
-
-                    // Надпис и зелена лента за напредък
-                    ctx.fillStyle = 'rgba(14, 34, 64, 0.88)';
-                    ctx.fillRect(14, 14, 330, 74);
-                    ctx.strokeStyle = '#38bdf8';
-                    ctx.lineWidth = 2;
-                    ctx.strokeRect(14, 14, 330, 74);
-
-                    ctx.fillStyle = '#38bdf8';
-                    ctx.font = 'bold 22px Segoe UI, sans-serif';
-                    ctx.fillText(detectedNow ? `Знак: ${detectedNow.trim()}` : 'Покажи знак с ръка', 26, 46);
-
-                    ctx.fillStyle = '#071326';
-                    ctx.fillRect(26, 58, 304, 16);
-                    if (progress > 0) {
-                        ctx.fillStyle = '#22c55e';
-                        ctx.fillRect(26, 58, 304 * progress, 16);
-                    }
+            try {
+                browserCameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: { width: { ideal: 640 }, height: { ideal: 480 } },
+                    audio: false
                 });
-            });
+                videoEl.srcObject = browserCameraStream;
+                await videoEl.play();
+            } catch (error) {
+                if (handLandmarkerInstance) handLandmarkerInstance.close();
+                handLandmarkerInstance = null;
+                if (badge) badge.innerText = "Камерата не е достъпна";
+                modelStatus.innerText = "Разрешете достъп до камерата в браузъра.";
+                console.error("Could not start browser camera.", error);
+                browserRecognitionActive = false;
+                return;
+            }
 
-            const camera = new Camera(videoEl, {
-                onFrame: async () => {
-                    await mpHands.send({ image: videoEl });
-                },
-                width: 640,
-                height: 480
-            });
-            camera.start();
+            const canvases = [mainCanvas, pracCanvas];
+            let lastVideoTime = -1;
+            const renderLoop = () => {
+                if (!browserRecognitionActive) return;
+                if (videoEl.readyState >= 2 && videoEl.currentTime !== lastVideoTime) {
+                    lastVideoTime = videoEl.currentTime;
+                    const results = handLandmarkerInstance.detectForVideo(videoEl, performance.now());
+                    renderRecognitionFrame(results, videoEl, canvases);
+                }
+                requestAnimationFrame(renderLoop);
+            };
+            renderLoop();
         }
 
-        // Проверка от Python сървъра, когато той е активен
-        setInterval(() => {
-            if (browserRecognitionActive) return;
-            fetch('/get_sentence')
-                .then(res => res.json())
-                .then(data => {
-                    localSentence = data.sentence;
-                    document.getElementById('sentence-text').innerText = data.sentence;
-                    updateDetectionBadges(data.current_letter);
-                })
-                .catch(() => {});
-        }, 350);
-
-        renderAlphabet('BGE');
+        renderAlphabet();
+        window.addEventListener('beforeunload', () => {
+            browserRecognitionActive = false;
+            if (browserCameraStream) {
+                browserCameraStream.getTracks().forEach(track => track.stop());
+            }
+            if (handLandmarkerInstance) handLandmarkerInstance.close();
+        });
     </script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+div{
+    background: linear-gradient(60deg, #FFFFFF, #d1d1d1);
+    height: 150px;
+    width: 150px;
+    border-radius: 5px;
+    border: 2px solid white;
+}
